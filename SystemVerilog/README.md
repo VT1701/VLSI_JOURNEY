@@ -11,7 +11,15 @@ Each file is self-contained, lists its expected output at the top, and runs on
 | Folder | Topic |
 |---|---|
 | `ch05_oop/` | Classes, handles vs objects, constructors with defaults, pass-by-name, get/put methods, handle copying |
-| `projects/` | (coming) Layered ALU testbench: transaction, generator, driver, monitor, scoreboard |
+| `projects/alu_tb/` | Layered ALU testbench, built one layer per chapter ([roadmap](projects/alu_tb/README.md)) |
+
+## How I work
+
+For every section I study:
+1. Write the code from memory and run it.
+2. Fix it until the output matches what I predicted.
+3. Note the key idea and the bugs I hit in that chapter's README.
+4. Commit, and add one line to the log below.
 
 ## Daily log
 
