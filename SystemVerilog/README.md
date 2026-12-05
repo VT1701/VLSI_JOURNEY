@@ -18,7 +18,7 @@ Each file is self-contained, lists its expected output at the top, and runs on
 For every section I study:
 1. Write the code from memory and run it.
 2. Fix it until the output matches what I predicted.
-3. Note the key idea and the bugs I hit in that chapter's README.
+3. Explain what the code does and the key idea in that chapter's README.
 4. Commit, and add one line to the log below.
 
 ## Daily log

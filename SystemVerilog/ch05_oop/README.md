@@ -18,11 +18,6 @@ addr = 1000, id = 3
 id = 9
 ```
 
-**Bugs I hit and fixed**
-- Wrote `a = id;` in the constructor. The left side receives the value: it must be `id = a;`.
-- Wrote `t.new(...)`. A handle that points to nothing can't be followed with a dot: it's `t = new(...)`.
-- Wrote `t.id(3);`. Properties are variables, so they take `=`; brackets are only for calling methods.
-
 ---
 
 ## memreq_tb.sv: handle copy
@@ -42,11 +37,6 @@ len = 16
 len = 20
 ```
 
-**Bugs I hit and fixed**
-- Used property names in pass-by-name (`.len(4)`). It takes the constructor's *argument* names (`.a(4)`).
-- Wrote `u = new();` to share m's object. That builds a new object; sharing is `u = m;`.
-- Called `m.get_len();` on its own line. Its value was thrown away; it has to go inside `$display`.
-
 ---
 
 ## wait_and_show.sv: a task inside a class
@@ -63,7 +53,3 @@ before : 0
 addr = 0, len = 0, rw = 0
 after : 10
 ```
-
-**Bugs I hit and fixed**
-- Wrote `wait_and_show.display();`. Outside the class a method is called through the handle:
-  `m.wait_and_show();` (the task already calls `display()` inside itself).
