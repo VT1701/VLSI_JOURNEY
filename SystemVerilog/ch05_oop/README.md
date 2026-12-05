@@ -65,8 +65,5 @@ after : 10
 ```
 
 **Bugs I hit and fixed**
-- Compiler error *"Instantiations must have brackets (): m"*. I had declared the class as
-  `Memreq` but used it as `MemReq`. SystemVerilog is case-sensitive, so `MemReq` wasn't a known
-  class and the compiler read `MemReq m;` as a module instance. Fixed by spelling both the same.
 - Wrote `wait_and_show.display();`. Outside the class a method is called through the handle:
   `m.wait_and_show();` (the task already calls `display()` inside itself).
