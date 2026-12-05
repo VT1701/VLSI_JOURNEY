@@ -26,3 +26,4 @@ For every section I study:
 | Date | Work |
 |---|---|
 | 2026-12-03 | `ch05_oop/`: BusTxn and MemReq classes. Constructor defaults, pass-by-name, public vs get/put access, and `u = m` handle copy (two handles, one object) |
+| 2026-12-05 | `ch05_oop/wait_and_show.sv`: task inside a class that waits `#10` then displays; before/after times show a task can consume time |
