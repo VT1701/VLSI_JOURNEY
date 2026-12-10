@@ -27,3 +27,4 @@ For every section I study:
 |---|---|
 | 2026-12-03 | `ch05_oop/`: BusTxn and MemReq classes. Constructor defaults, pass-by-name, public vs get/put access, and `u = m` handle copy (two handles, one object) |
 | 2026-12-05 | `ch05_oop/wait_and_show.sv`: task inside a class that waits `#10` then displays; before/after times show a task can consume time |
+| 2026-12-10 | `projects/alu_tb/alu_txn.sv`: ALU transaction class with unique ids (static counter) and `copy()`; first step of the layered testbench |
