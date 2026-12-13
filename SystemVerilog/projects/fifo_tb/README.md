@@ -21,7 +21,7 @@ built up one step at a time alongside the book chapters.
 | 2 | `FifoTxn` transaction class | |
 | 3 | Driver class | |
 | 4 | Reference model (a queue) + checker | |
-| 5 | Directed tests: fill to full, drain to empty, reset | |
+| 5 | Directed tests: simultaneous read/write (done), fill to full, read when empty, order, wrap-around, reset | In progress |
 | 6 | Constrained-random tests | |
 | 7 | Functional coverage | |
 
@@ -42,3 +42,30 @@ eight separate wires, since a class cannot have ports.
 ```
 data_out = 7
 ```
+
+## Directed test: simultaneous read and write
+
+**File:** `test_simultaneous_rw.sv` (run with `fifo_if.sv` and `module_FIFO.v`).
+
+**What it shows:** with one value (7) inside, the test raises `wr_en` and `rd_en` at the
+same edge, with `data_in` = 9. A FIFO should read out the oldest value and store the new one.
+
+| | `data_out` | `empty` |
+|---|---|---|
+| Expected | 7 | 0 |
+| Actual | x | 0 |
+
+## Design finding
+
+**When `wr_en` and `rd_en` are both high at the same edge, the FIFO writes but drops the read.**
+
+**Cause:** in `module_FIFO.v` the write and read are one `if / else if` chain, so once the
+write branch is taken, the read branch is never checked. `data_out` stays `x` because no read
+ever happened, and the FIFO ends up holding two values instead of one (so `empty` = 0
+matches the expected value only by coincidence).
+
+**Fix:** keep the reset `if`, then check write and read as two independent `if` statements,
+so both can happen at the same edge. A further refinement is to allow a write while full
+when a read frees a slot at the same edge.
+
+**Also noted:** `data_out` is not reset, so it reads `x` until the first read.

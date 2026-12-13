@@ -31,3 +31,4 @@ For every section I study:
 | 2026-12-10 | `projects/alu_tb/alu_txn.sv`: ALU transaction class with unique ids (static counter) and `copy()`; first step of the layered testbench |
 | 2026-12-13 | `ch05_oop/exercises/`: all 9 Chapter 5 exercises: constructor arguments and pass by name, `null`, static variable and method, inner helper object, array of handles filled by a `ref` task with `foreach`, deep copy |
 | 2026-12-13 | `projects/fifo_tb/`: FIFO testbench step 1: `fifo_if` interface with a TB modport, top module with clock and DUT connections, and a reset/write/read sanity test |
+| 2026-12-13 | `projects/fifo_tb/test_simultaneous_rw.sv`: directed test for read and write at the same edge; found that the FIFO drops the read (if/else-if chain in the RTL) |
