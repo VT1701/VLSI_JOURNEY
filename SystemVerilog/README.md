@@ -12,6 +12,7 @@ Each file is self-contained, lists its expected output at the top, and runs on
 |---|---|
 | `ch05_oop/` | Classes, handles vs objects, constructors with defaults, pass-by-name, get/put methods, handle copying |
 | `projects/alu_tb/` | Layered ALU testbench, built one layer per chapter ([roadmap](projects/alu_tb/README.md)) |
+| `projects/fifo_tb/` | Testbench for the synchronous FIFO in `module_FIFO.v`, built step by step ([roadmap](projects/fifo_tb/README.md)) |
 
 ## How I work
 
@@ -29,3 +30,4 @@ For every section I study:
 | 2026-12-05 | `ch05_oop/wait_and_show.sv`: task inside a class that waits `#10` then displays; before/after times show a task can consume time |
 | 2026-12-10 | `projects/alu_tb/alu_txn.sv`: ALU transaction class with unique ids (static counter) and `copy()`; first step of the layered testbench |
 | 2026-12-13 | `ch05_oop/exercises/`: all 9 Chapter 5 exercises: constructor arguments and pass by name, `null`, static variable and method, inner helper object, array of handles filled by a `ref` task with `foreach`, deep copy |
+| 2026-12-13 | `projects/fifo_tb/`: FIFO testbench step 1: `fifo_if` interface with a TB modport, top module with clock and DUT connections, and a reset/write/read sanity test |
