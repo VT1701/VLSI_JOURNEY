@@ -28,3 +28,4 @@ For every section I study:
 | 2026-12-03 | `ch05_oop/`: BusTxn and MemReq classes. Constructor defaults, pass-by-name, public vs get/put access, and `u = m` handle copy (two handles, one object) |
 | 2026-12-05 | `ch05_oop/wait_and_show.sv`: task inside a class that waits `#10` then displays; before/after times show a task can consume time |
 | 2026-12-10 | `projects/alu_tb/alu_txn.sv`: ALU transaction class with unique ids (static counter) and `copy()`; first step of the layered testbench |
+| 2026-12-13 | `ch05_oop/exercises/`: all 9 Chapter 5 exercises: constructor arguments and pass by name, `null`, static variable and method, inner helper object, array of handles filled by a `ref` task with `foreach`, deep copy |
