@@ -21,7 +21,7 @@ built up one step at a time alongside the book chapters.
 | 2 | `FifoTxn` transaction class | |
 | 3 | Driver class | |
 | 4 | Reference model (a queue) + checker | |
-| 5 | Directed tests: simultaneous read/write (done), fill to full, read when empty, order, wrap-around, reset | In progress |
+| 5 | Directed tests: simultaneous read/write (done), fill to full + order (done), read when empty, wrap-around, reset | In progress |
 | 6 | Constrained-random tests | |
 | 7 | Functional coverage | |
 
@@ -54,6 +54,33 @@ same edge, with `data_in` = 9. A FIFO should read out the oldest value and store
 |---|---|---|
 | Expected | 7 | 0 |
 | Actual | x | 0 |
+
+## Directed test: fill to full, then read back
+
+**File:** `test_fill_full.sv` (run with `fifo_if.sv` and `module_FIFO.v`).
+
+**What it shows:** 8 writes (values 1 to 8) fill the FIFO; a 9th write (F) is attempted while
+full; then all 8 values are read back.
+
+**Key idea:** checking the `full` flag alone isn't enough. Reading everything back proves the
+9th write was really refused (F never appears) and that data leaves in the order it arrived.
+The read loop prints 1 time unit after each clock edge (`#1`), because the FIFO updates
+`data_out` with `<=` at the edge, and a print at the exact edge would show the old value.
+
+**Expected output** (matches the run)
+```
+full = 1
+full = 1
+data_out = 1
+data_out = 2
+data_out = 3
+data_out = 4
+data_out = 5
+data_out = 6
+data_out = 7
+data_out = 8
+empty = 1
+```
 
 ## Design finding
 
