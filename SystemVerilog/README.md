@@ -33,3 +33,4 @@ For every section I study:
 | 2026-12-13 | `projects/fifo_tb/`: FIFO testbench step 1: `fifo_if` interface with a TB modport, top module with clock and DUT connections, and a reset/write/read sanity test |
 | 2026-12-13 | `projects/fifo_tb/test_simultaneous_rw.sv`: directed test for read and write at the same edge; found that the FIFO drops the read (if/else-if chain in the RTL) |
 | 2026-12-15 | `projects/fifo_tb/test_fill_full.sv`: fill-to-full test: full flag, 9th write refused, all 8 values read back in order, empty at the end |
+| 2026-12-16 | `projects/fifo_tb/fifo_txn.sv`: FIFO testbench step 2: `FifoTxn` class with random enables and data, `dist` to write more often than read |

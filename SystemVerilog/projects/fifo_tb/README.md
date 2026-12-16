@@ -18,7 +18,7 @@ built up one step at a time alongside the book chapters.
 |---|---|---|
 | 0 | Read the RTL and describe it in words | Done |
 | 1 | `fifo_if` interface + top module + sanity test | Done |
-| 2 | `FifoTxn` transaction class | |
+| 2 | `FifoTxn` transaction class | Done |
 | 3 | Driver class | |
 | 4 | Reference model (a queue) + checker | |
 | 5 | Directed tests: simultaneous read/write (done), fill to full + order (done), read when empty, wrap-around, reset | In progress |
@@ -81,6 +81,20 @@ data_out = 7
 data_out = 8
 empty = 1
 ```
+
+## Step 2: FifoTxn transaction class
+
+**File:** `fifo_txn.sv` (runs on its own).
+
+**What it shows:** a class with random `wr_en`, `rd_en` and 4-bit `data`, describing one clock
+edge of stimulus, and a loop that randomizes it 10 times.
+
+**Key idea:** `dist` skews `wr_en` to 1 about 70% of the time, so random tests write more
+than they read and can reach full. `rd_en` has no constraint, so it stays about 50/50: only
+a rule creates a skew.
+
+**Expected output:** 10 lines; write enable = 1 on roughly 7 of them, read enable roughly
+half and half, data any value from 0 to 15 (exact values depend on the seed).
 
 ## Design finding
 
